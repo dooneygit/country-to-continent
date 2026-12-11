@@ -23,7 +23,7 @@ const TINT = {
 const BEST_KEY = "which-continent.best";
 
 /** How long a correct verdict stays up before the next country slides in.
- *  A miss waits for a click instead. */
+ *  A miss waits for a click, but not before PAUSE_PLAIN has passed. */
 const PAUSE_PLAIN = 1150;
 const PAUSE_TEACHING = 2600;
 
@@ -37,6 +37,7 @@ export default function Game() {
   const [log, setLog] = useState([]);
   const [best, setBest] = useState(null);
   const [newBest, setNewBest] = useState(false);
+  const [ready, setReady] = useState(false); // a miss accepts the click
   const timer = useRef(null);
 
   const start = useCallback(() => {
@@ -44,6 +45,7 @@ export default function Game() {
     setRun(newRun());
     setRound(0);
     setPicked(null);
+    setReady(false);
     setScore(0);
     setStreak(0);
     setPeak(0);
@@ -84,6 +86,7 @@ export default function Game() {
   const next = useCallback(() => {
     clearTimeout(timer.current);
     setPicked(null);
+    setReady(false);
     setRound((r) => r + 1);
   }, []);
 
@@ -92,6 +95,7 @@ export default function Game() {
       if (!country || picked) return;
       const right = isCorrect(country, guess);
       setPicked(guess);
+      setReady(right); // a correct verdict can be skipped at once
 
       if (right) {
         setScore((s) => s + pointsFor(streak));
@@ -105,9 +109,9 @@ export default function Game() {
       }
 
       setLog((l) => [...l, { country, guess, right }]);
-      if (right) {
-        timer.current = setTimeout(next, country.note ? PAUSE_TEACHING : PAUSE_PLAIN);
-      }
+      timer.current = right
+        ? setTimeout(next, country.note ? PAUSE_TEACHING : PAUSE_PLAIN)
+        : setTimeout(() => setReady(true), PAUSE_PLAIN);
     },
     [country, next, picked, streak],
   );
@@ -116,7 +120,7 @@ export default function Game() {
   useEffect(() => {
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (picked && (e.key === "Enter" || e.key === " ")) {
+      if (picked && ready && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
         next();
         return;
@@ -126,7 +130,7 @@ export default function Game() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [answer, next, picked]);
+  }, [answer, next, picked, ready]);
 
   if (!run) return <div className="board" aria-busy="true" />;
 
@@ -173,9 +177,9 @@ export default function Game() {
       ) : (
         <div
           className={`card${picked ? (right ? " good" : " bad") : ""}${
-            picked && !right ? " waiting" : ""
+            picked && !right && ready ? " waiting" : ""
           }`}
-          onClick={picked && !right ? next : undefined}
+          onClick={picked && !right && ready ? next : undefined}
         >
           <img
             key={country.code}
@@ -220,7 +224,9 @@ export default function Game() {
                     : `${country.name} is in ${country.primary}`}
                 </strong>
                 {country.note && <p>{country.note}</p>}
-                {!right && <p className="go">Click anywhere to continue</p>}
+                {!right && ready && (
+                  <p className="go">Click anywhere to continue</p>
+                )}
               </>
             ) : (
               <span>Click an answer, or press 1–6</span>
