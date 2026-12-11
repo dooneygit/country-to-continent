@@ -518,3 +518,122 @@ button:focus-visible {
   color: var(--muted);
   opacity: 0.7;
 }
+
+/* ---------- stage: the board alone, or the map beside it ---------- */
+
+.stage {
+  width: 100%;
+  max-width: 660px;
+}
+
+.stage.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: 26px;
+  align-items: center;
+  max-width: 1360px;
+}
+
+/* ---------- map ---------- */
+
+.map {
+  position: relative;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  background: var(--card);
+  backdrop-filter: blur(22px);
+  overflow: hidden;
+  box-shadow: 0 24px 50px -28px rgba(110, 85, 140, 0.45);
+  animation: rise 0.45s var(--ease) both;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.map svg:active {
+  cursor: grabbing;
+}
+
+.map-sea {
+  fill: rgba(143, 163, 255, 0.13);
+}
+
+.map-land {
+  fill: #fff;
+  stroke: rgba(118, 96, 140, 0.32);
+  transition: fill 0.4s var(--ease);
+}
+
+.map-land.is-sibling {
+  fill: color-mix(in srgb, var(--tint) 28%, #fff);
+}
+
+.map-land.is-focus {
+  fill: color-mix(in srgb, var(--tint) 85%, #fff);
+  stroke: var(--text);
+}
+
+.map-name {
+  fill: var(--muted);
+  stroke: rgba(255, 255, 255, 0.85);
+  paint-order: stroke;
+  text-anchor: middle;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+
+.map-name.is-focus {
+  fill: var(--text);
+  font-weight: 750;
+}
+
+.map-home {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 7px 13px;
+  border: 1px solid var(--card-line);
+  border-radius: 99px;
+  background: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -10px rgba(90, 70, 120, 0.6);
+  transition: opacity 0.2s var(--ease);
+}
+
+.map-home:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.map-toggle {
+  padding: 7px 12px;
+  border: 1px solid var(--card-line);
+  border-radius: 14px;
+  background: var(--card);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  box-shadow: 0 4px 12px -8px rgba(90, 70, 120, 0.4);
+}
+
+.map-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 1040px) {
+  .stage.split {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 660px;
+  }
+}

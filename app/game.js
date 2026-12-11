@@ -4,21 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CONTINENTS,
   ROUNDS,
+  TINT,
   flagUrl,
   isCorrect,
   newRun,
   pointsFor,
 } from "@/lib/game";
-
-/** Per-continent accent, used for hover tint and nothing else. */
-const TINT = {
-  Africa: "#ffb570",
-  Asia: "#ff8fa8",
-  Europe: "#8fa3ff",
-  "North America": "#6fd9c2",
-  Oceania: "#76c8f5",
-  "South America": "#c396f5",
-};
+import WorldMap from "./world-map";
 
 const BEST_KEY = "which-continent.best";
 
@@ -38,6 +30,7 @@ export default function Game() {
   const [best, setBest] = useState(null);
   const [newBest, setNewBest] = useState(false);
   const [ready, setReady] = useState(false); // a miss accepts the click
+  const [mapOn, setMapOn] = useState(false);
   const timer = useRef(null);
 
   const start = useCallback(() => {
@@ -137,105 +130,118 @@ export default function Game() {
   const right = picked ? isCorrect(country, picked) : null;
 
   return (
-    <div className="board">
-      <header className="top">
-        <div className="brand">
-          Which Continent? <span>{over ? "done" : `${round + 1}/${ROUNDS}`}</span>
-        </div>
-        <div className="stats">
-          <div className="stat">
-            <b>{score}</b>
-            <small>score</small>
-          </div>
-          <div className={`stat${streak >= 3 ? " hot" : ""}`}>
-            <b>{streak >= 3 ? `${streak}🔥` : streak}</b>
-            <small>streak</small>
-          </div>
-        </div>
-      </header>
+    <div className={`stage${mapOn ? " split" : ""}`}>
+      {mapOn && <WorldMap country={country} reveal={Boolean(picked)} />}
 
-      <div className="bar" aria-hidden="true">
-        <div
-          className="bar-hit"
-          style={{ width: `${(log.filter((e) => e.right).length / ROUNDS) * 100}%` }}
-        />
-        <div
-          className="bar-miss"
-          style={{ width: `${(log.filter((e) => !e.right).length / ROUNDS) * 100}%` }}
-        />
-      </div>
+      <div className="board">
+        <header className="top">
+          <div className="brand">
+            Which Continent? <span>{over ? "done" : `${round + 1}/${ROUNDS}`}</span>
+          </div>
+          <div className="stats">
+            <button
+              className="map-toggle"
+              onClick={() => setMapOn((v) => !v)}
+              aria-pressed={mapOn}
+            >
+              Map
+            </button>
+            <div className="stat">
+              <b>{score}</b>
+              <small>score</small>
+            </div>
+            <div className={`stat${streak >= 3 ? " hot" : ""}`}>
+              <b>{streak >= 3 ? `${streak}🔥` : streak}</b>
+              <small>streak</small>
+            </div>
+          </div>
+        </header>
 
-      {over ? (
-        <Summary
-          score={score}
-          log={log}
-          peak={peak}
-          best={best}
-          newBest={newBest}
-          onPlay={start}
-        />
-      ) : (
-        <div
-          className={`card${picked ? (right ? " good" : " bad") : ""}${
-            picked && !right && ready ? " waiting" : ""
-          }`}
-          onClick={picked && !right && ready ? next : undefined}
-        >
-          <img
-            key={country.code}
-            className="flag"
-            src={flagUrl(country.code)}
-            alt=""
-            width={108}
-            height={72}
-            onError={(e) => {
-              e.currentTarget.style.visibility = "hidden";
+        <div className="bar" aria-hidden="true">
+          <div
+            className="bar-hit"
+            style={{
+              width: `${(log.filter((e) => e.right).length / ROUNDS) * 100}%`,
             }}
           />
-          <p className="kicker">Which continent?</p>
-          <h1 className="country" key={country.code3}>
-            {country.name}
-          </h1>
-
-          <div className="answers">
-            {CONTINENTS.map((c, i) => (
-              <button
-                key={c}
-                className={`answer ${answerState(c, country, picked)}`}
-                style={{ "--tint": TINT[c] }}
-                onClick={() => answer(c)}
-                disabled={Boolean(picked)}
-                aria-keyshortcuts={String(i + 1)}
-              >
-                <span>{c}</span>
-              </button>
-            ))}
-          </div>
-
           <div
-            className={picked ? `verdict ${right ? "good" : "bad"}` : "hint"}
-            aria-live="polite"
-          >
-            {picked ? (
-              <>
-                <strong>
-                  {right
-                    ? `Correct · +${pointsFor(Math.max(streak - 1, 0))}`
-                    : `${country.name} is in ${country.primary}`}
-                </strong>
-                {country.note && <p>{country.note}</p>}
-                {!right && ready && (
-                  <p className="go">Click anywhere to continue</p>
-                )}
-              </>
-            ) : (
-              <span>Click an answer, or press 1–6</span>
-            )}
-          </div>
+            className="bar-miss"
+            style={{
+              width: `${(log.filter((e) => !e.right).length / ROUNDS) * 100}%`,
+            }}
+          />
         </div>
-      )}
 
-      <p className="foot">193 UN member states · data from mledoze/countries</p>
+        {over ? (
+          <Summary
+            score={score}
+            log={log}
+            peak={peak}
+            best={best}
+            newBest={newBest}
+            onPlay={start}
+          />
+        ) : (
+          <div
+            className={`card${picked ? (right ? " good" : " bad") : ""}${
+              picked && !right && ready ? " waiting" : ""
+            }`}
+            onClick={picked && !right && ready ? next : undefined}
+          >
+            <img
+              key={country.code}
+              className="flag"
+              src={flagUrl(country.code)}
+              alt=""
+              width={108}
+              height={72}
+              onError={(e) => {
+                e.currentTarget.style.visibility = "hidden";
+              }}
+            />
+            <p className="kicker">Which continent?</p>
+            <h1 className="country" key={country.code3}>
+              {country.name}
+            </h1>
+
+            <div className="answers">
+              {CONTINENTS.map((c, i) => (
+                <button
+                  key={c}
+                  className={`answer ${answerState(c, country, picked)}`}
+                  style={{ "--tint": TINT[c] }}
+                  onClick={() => answer(c)}
+                  disabled={Boolean(picked)}
+                  aria-keyshortcuts={String(i + 1)}
+                >
+                  <span>{c}</span>
+                </button>
+              ))}
+            </div>
+
+            <div
+              className={picked ? `verdict ${right ? "good" : "bad"}` : "hint"}
+              aria-live="polite"
+            >
+              {picked ? (
+                <>
+                  <strong>
+                    {right
+                      ? `Correct · +${pointsFor(Math.max(streak - 1, 0))}`
+                      : `${country.name} is in ${country.primary}`}
+                  </strong>
+                  {country.note && <p>{country.note}</p>}
+                  {!right && ready && <p className="go">Click anywhere to continue</p>}
+                </>
+              ) : (
+                <span>Click an answer, or press 1–6</span>
+              )}
+            </div>
+          </div>
+        )}
+
+        <p className="foot">193 UN member states · data from mledoze/countries</p>
+      </div>
     </div>
   );
 }
