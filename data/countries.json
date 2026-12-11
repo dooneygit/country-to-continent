@@ -1,0 +1,1789 @@
+{
+  "source": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json",
+  "generatedAt": "2026-12-11",
+  "continents": [
+    "Africa",
+    "Antarctica",
+    "Asia",
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+  ],
+  "note": "A guess is correct if it appears in a country's continents array. continents[0] is the conventional answer.",
+  "countries": [
+    {
+      "name": "Afghanistan",
+      "code": "AF",
+      "code3": "AFG",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Albania",
+      "code": "AL",
+      "code3": "ALB",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Algeria",
+      "code": "DZ",
+      "code3": "DZA",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Andorra",
+      "code": "AD",
+      "code3": "AND",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Angola",
+      "code": "AO",
+      "code3": "AGO",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "code": "AG",
+      "code3": "ATG",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Argentina",
+      "code": "AR",
+      "code3": "ARG",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Armenia",
+      "code": "AM",
+      "code3": "ARM",
+      "continents": [
+        "Asia",
+        "Europe"
+      ],
+      "primary": "Asia",
+      "transcontinental": true,
+      "note": "Geographically south of the Caucasus, so Asia, but it sits in European political and sporting bodies."
+    },
+    {
+      "name": "Australia",
+      "code": "AU",
+      "code3": "AUS",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Austria",
+      "code": "AT",
+      "code3": "AUT",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Azerbaijan",
+      "code": "AZ",
+      "code3": "AZE",
+      "continents": [
+        "Asia",
+        "Europe"
+      ],
+      "primary": "Asia",
+      "transcontinental": true,
+      "note": "Straddles the Caucasus watershed, the usual Europe/Asia boundary here."
+    },
+    {
+      "name": "Bahamas",
+      "code": "BS",
+      "code3": "BHS",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Bahrain",
+      "code": "BH",
+      "code3": "BHR",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Bangladesh",
+      "code": "BD",
+      "code3": "BGD",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Barbados",
+      "code": "BB",
+      "code3": "BRB",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Belarus",
+      "code": "BY",
+      "code3": "BLR",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Belgium",
+      "code": "BE",
+      "code3": "BEL",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Belize",
+      "code": "BZ",
+      "code3": "BLZ",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Benin",
+      "code": "BJ",
+      "code3": "BEN",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Bhutan",
+      "code": "BT",
+      "code3": "BTN",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Bolivia",
+      "code": "BO",
+      "code3": "BOL",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "code": "BA",
+      "code3": "BIH",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Botswana",
+      "code": "BW",
+      "code3": "BWA",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Brazil",
+      "code": "BR",
+      "code3": "BRA",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Brunei",
+      "code": "BN",
+      "code3": "BRN",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Bulgaria",
+      "code": "BG",
+      "code3": "BGR",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Burkina Faso",
+      "code": "BF",
+      "code3": "BFA",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Burundi",
+      "code": "BI",
+      "code3": "BDI",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Cambodia",
+      "code": "KH",
+      "code3": "KHM",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Cameroon",
+      "code": "CM",
+      "code3": "CMR",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Canada",
+      "code": "CA",
+      "code3": "CAN",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Cape Verde",
+      "code": "CV",
+      "code3": "CPV",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Central African Republic",
+      "code": "CF",
+      "code3": "CAF",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Chad",
+      "code": "TD",
+      "code3": "TCD",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Chile",
+      "code": "CL",
+      "code3": "CHL",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "China",
+      "code": "CN",
+      "code3": "CHN",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Colombia",
+      "code": "CO",
+      "code3": "COL",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Comoros",
+      "code": "KM",
+      "code3": "COM",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Congo",
+      "code": "CG",
+      "code3": "COG",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Costa Rica",
+      "code": "CR",
+      "code3": "CRI",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Croatia",
+      "code": "HR",
+      "code3": "HRV",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Cuba",
+      "code": "CU",
+      "code3": "CUB",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Cyprus",
+      "code": "CY",
+      "code3": "CYP",
+      "continents": [
+        "Asia",
+        "Europe"
+      ],
+      "primary": "Asia",
+      "transcontinental": true,
+      "note": "Geographically in Western Asia, politically European and an EU member."
+    },
+    {
+      "name": "Czechia",
+      "code": "CZ",
+      "code3": "CZE",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Denmark",
+      "code": "DK",
+      "code3": "DNK",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Djibouti",
+      "code": "DJ",
+      "code3": "DJI",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Dominica",
+      "code": "DM",
+      "code3": "DMA",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Dominican Republic",
+      "code": "DO",
+      "code3": "DOM",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "DR Congo",
+      "code": "CD",
+      "code3": "COD",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Ecuador",
+      "code": "EC",
+      "code3": "ECU",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Egypt",
+      "code": "EG",
+      "code3": "EGY",
+      "continents": [
+        "Africa",
+        "Asia"
+      ],
+      "primary": "Africa",
+      "transcontinental": true,
+      "note": "The Sinai Peninsula, east of the Suez Canal, is in Asia."
+    },
+    {
+      "name": "El Salvador",
+      "code": "SV",
+      "code3": "SLV",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Equatorial Guinea",
+      "code": "GQ",
+      "code3": "GNQ",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Eritrea",
+      "code": "ER",
+      "code3": "ERI",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Estonia",
+      "code": "EE",
+      "code3": "EST",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Eswatini",
+      "code": "SZ",
+      "code3": "SWZ",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Ethiopia",
+      "code": "ET",
+      "code3": "ETH",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Fiji",
+      "code": "FJ",
+      "code3": "FJI",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Finland",
+      "code": "FI",
+      "code3": "FIN",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "France",
+      "code": "FR",
+      "code3": "FRA",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Gabon",
+      "code": "GA",
+      "code3": "GAB",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Gambia",
+      "code": "GM",
+      "code3": "GMB",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Georgia",
+      "code": "GE",
+      "code3": "GEO",
+      "continents": [
+        "Asia",
+        "Europe"
+      ],
+      "primary": "Asia",
+      "transcontinental": true,
+      "note": "Straddles the Caucasus watershed; politically it is treated as European."
+    },
+    {
+      "name": "Germany",
+      "code": "DE",
+      "code3": "DEU",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Ghana",
+      "code": "GH",
+      "code3": "GHA",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Greece",
+      "code": "GR",
+      "code3": "GRC",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Grenada",
+      "code": "GD",
+      "code3": "GRD",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Guatemala",
+      "code": "GT",
+      "code3": "GTM",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Guinea",
+      "code": "GN",
+      "code3": "GIN",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Guinea-Bissau",
+      "code": "GW",
+      "code3": "GNB",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Guyana",
+      "code": "GY",
+      "code3": "GUY",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Haiti",
+      "code": "HT",
+      "code3": "HTI",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Honduras",
+      "code": "HN",
+      "code3": "HND",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Hungary",
+      "code": "HU",
+      "code3": "HUN",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Iceland",
+      "code": "IS",
+      "code3": "ISL",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "India",
+      "code": "IN",
+      "code3": "IND",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Indonesia",
+      "code": "ID",
+      "code3": "IDN",
+      "continents": [
+        "Asia",
+        "Oceania"
+      ],
+      "primary": "Asia",
+      "transcontinental": true,
+      "note": "Western New Guinea and the Maluku Islands sit on the Australian plate, in Oceania."
+    },
+    {
+      "name": "Iran",
+      "code": "IR",
+      "code3": "IRN",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Iraq",
+      "code": "IQ",
+      "code3": "IRQ",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Ireland",
+      "code": "IE",
+      "code3": "IRL",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Israel",
+      "code": "IL",
+      "code3": "ISR",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Italy",
+      "code": "IT",
+      "code3": "ITA",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Ivory Coast",
+      "code": "CI",
+      "code3": "CIV",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Jamaica",
+      "code": "JM",
+      "code3": "JAM",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Japan",
+      "code": "JP",
+      "code3": "JPN",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Jordan",
+      "code": "JO",
+      "code3": "JOR",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Kazakhstan",
+      "code": "KZ",
+      "code3": "KAZ",
+      "continents": [
+        "Asia",
+        "Europe"
+      ],
+      "primary": "Asia",
+      "transcontinental": true,
+      "note": "The land west of the Ural River is usually counted as Europe."
+    },
+    {
+      "name": "Kenya",
+      "code": "KE",
+      "code3": "KEN",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Kiribati",
+      "code": "KI",
+      "code3": "KIR",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Kuwait",
+      "code": "KW",
+      "code3": "KWT",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Kyrgyzstan",
+      "code": "KG",
+      "code3": "KGZ",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Laos",
+      "code": "LA",
+      "code3": "LAO",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Latvia",
+      "code": "LV",
+      "code3": "LVA",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Lebanon",
+      "code": "LB",
+      "code3": "LBN",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Lesotho",
+      "code": "LS",
+      "code3": "LSO",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Liberia",
+      "code": "LR",
+      "code3": "LBR",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Libya",
+      "code": "LY",
+      "code3": "LBY",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Liechtenstein",
+      "code": "LI",
+      "code3": "LIE",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Lithuania",
+      "code": "LT",
+      "code3": "LTU",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Luxembourg",
+      "code": "LU",
+      "code3": "LUX",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Madagascar",
+      "code": "MG",
+      "code3": "MDG",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Malawi",
+      "code": "MW",
+      "code3": "MWI",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Malaysia",
+      "code": "MY",
+      "code3": "MYS",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Maldives",
+      "code": "MV",
+      "code3": "MDV",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Mali",
+      "code": "ML",
+      "code3": "MLI",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Malta",
+      "code": "MT",
+      "code3": "MLT",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Marshall Islands",
+      "code": "MH",
+      "code3": "MHL",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Mauritania",
+      "code": "MR",
+      "code3": "MRT",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Mauritius",
+      "code": "MU",
+      "code3": "MUS",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Mexico",
+      "code": "MX",
+      "code3": "MEX",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Micronesia",
+      "code": "FM",
+      "code3": "FSM",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Moldova",
+      "code": "MD",
+      "code3": "MDA",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Monaco",
+      "code": "MC",
+      "code3": "MCO",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Mongolia",
+      "code": "MN",
+      "code3": "MNG",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Montenegro",
+      "code": "ME",
+      "code3": "MNE",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Morocco",
+      "code": "MA",
+      "code3": "MAR",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Mozambique",
+      "code": "MZ",
+      "code3": "MOZ",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Myanmar",
+      "code": "MM",
+      "code3": "MMR",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Namibia",
+      "code": "NA",
+      "code3": "NAM",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Nauru",
+      "code": "NR",
+      "code3": "NRU",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Nepal",
+      "code": "NP",
+      "code3": "NPL",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Netherlands",
+      "code": "NL",
+      "code3": "NLD",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "New Zealand",
+      "code": "NZ",
+      "code3": "NZL",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Nicaragua",
+      "code": "NI",
+      "code3": "NIC",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Niger",
+      "code": "NE",
+      "code3": "NER",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Nigeria",
+      "code": "NG",
+      "code3": "NGA",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "North Korea",
+      "code": "KP",
+      "code3": "PRK",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "North Macedonia",
+      "code": "MK",
+      "code3": "MKD",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Norway",
+      "code": "NO",
+      "code3": "NOR",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Oman",
+      "code": "OM",
+      "code3": "OMN",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Pakistan",
+      "code": "PK",
+      "code3": "PAK",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Palau",
+      "code": "PW",
+      "code3": "PLW",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Panama",
+      "code": "PA",
+      "code3": "PAN",
+      "continents": [
+        "North America",
+        "South America"
+      ],
+      "primary": "North America",
+      "transcontinental": true,
+      "note": "Where the two Americas meet is a matter of convention: the Darien Gap puts Panama wholly in North America, the Panama Canal splits it."
+    },
+    {
+      "name": "Papua New Guinea",
+      "code": "PG",
+      "code3": "PNG",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Paraguay",
+      "code": "PY",
+      "code3": "PRY",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Peru",
+      "code": "PE",
+      "code3": "PER",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Philippines",
+      "code": "PH",
+      "code3": "PHL",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Poland",
+      "code": "PL",
+      "code3": "POL",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Portugal",
+      "code": "PT",
+      "code3": "PRT",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Qatar",
+      "code": "QA",
+      "code3": "QAT",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Romania",
+      "code": "RO",
+      "code3": "ROU",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Russia",
+      "code": "RU",
+      "code3": "RUS",
+      "continents": [
+        "Europe",
+        "Asia"
+      ],
+      "primary": "Europe",
+      "transcontinental": true,
+      "note": "The Ural Mountains divide Russia; about 77% of its land is in Asia, but about 75% of its people live in the European part."
+    },
+    {
+      "name": "Rwanda",
+      "code": "RW",
+      "code3": "RWA",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "code": "KN",
+      "code3": "KNA",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Saint Lucia",
+      "code": "LC",
+      "code3": "LCA",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Saint Vincent and the Grenadines",
+      "code": "VC",
+      "code3": "VCT",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Samoa",
+      "code": "WS",
+      "code3": "WSM",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "San Marino",
+      "code": "SM",
+      "code3": "SMR",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "São Tomé and Príncipe",
+      "code": "ST",
+      "code3": "STP",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Saudi Arabia",
+      "code": "SA",
+      "code3": "SAU",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Senegal",
+      "code": "SN",
+      "code3": "SEN",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Serbia",
+      "code": "RS",
+      "code3": "SRB",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Seychelles",
+      "code": "SC",
+      "code3": "SYC",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Sierra Leone",
+      "code": "SL",
+      "code3": "SLE",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Singapore",
+      "code": "SG",
+      "code3": "SGP",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Slovakia",
+      "code": "SK",
+      "code3": "SVK",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Slovenia",
+      "code": "SI",
+      "code3": "SVN",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Solomon Islands",
+      "code": "SB",
+      "code3": "SLB",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Somalia",
+      "code": "SO",
+      "code3": "SOM",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "South Africa",
+      "code": "ZA",
+      "code3": "ZAF",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "South Korea",
+      "code": "KR",
+      "code3": "KOR",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "South Sudan",
+      "code": "SS",
+      "code3": "SSD",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Spain",
+      "code": "ES",
+      "code3": "ESP",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Sri Lanka",
+      "code": "LK",
+      "code3": "LKA",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Sudan",
+      "code": "SD",
+      "code3": "SDN",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Suriname",
+      "code": "SR",
+      "code3": "SUR",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Sweden",
+      "code": "SE",
+      "code3": "SWE",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Switzerland",
+      "code": "CH",
+      "code3": "CHE",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "Syria",
+      "code": "SY",
+      "code3": "SYR",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Tajikistan",
+      "code": "TJ",
+      "code3": "TJK",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Tanzania",
+      "code": "TZ",
+      "code3": "TZA",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Thailand",
+      "code": "TH",
+      "code3": "THA",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Timor-Leste",
+      "code": "TL",
+      "code3": "TLS",
+      "continents": [
+        "Asia",
+        "Oceania"
+      ],
+      "primary": "Asia",
+      "transcontinental": true,
+      "note": "Classed with Southeast Asia by the UN, but often grouped with Oceania."
+    },
+    {
+      "name": "Togo",
+      "code": "TG",
+      "code3": "TGO",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Tonga",
+      "code": "TO",
+      "code3": "TON",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "code": "TT",
+      "code3": "TTO",
+      "continents": [
+        "North America",
+        "South America"
+      ],
+      "primary": "North America",
+      "transcontinental": true,
+      "note": "Grouped with the Caribbean, but it sits on the South American continental shelf, 11 km off Venezuela."
+    },
+    {
+      "name": "Tunisia",
+      "code": "TN",
+      "code3": "TUN",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Türkiye",
+      "code": "TR",
+      "code3": "TUR",
+      "continents": [
+        "Asia",
+        "Europe"
+      ],
+      "primary": "Asia",
+      "transcontinental": true,
+      "note": "Anatolia is in Asia; East Thrace, including part of Istanbul, is in Europe."
+    },
+    {
+      "name": "Turkmenistan",
+      "code": "TM",
+      "code3": "TKM",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Tuvalu",
+      "code": "TV",
+      "code3": "TUV",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Uganda",
+      "code": "UG",
+      "code3": "UGA",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Ukraine",
+      "code": "UA",
+      "code3": "UKR",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "United Arab Emirates",
+      "code": "AE",
+      "code3": "ARE",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "United Kingdom",
+      "code": "GB",
+      "code3": "GBR",
+      "continents": [
+        "Europe"
+      ],
+      "primary": "Europe"
+    },
+    {
+      "name": "United States",
+      "code": "US",
+      "code3": "USA",
+      "continents": [
+        "North America"
+      ],
+      "primary": "North America"
+    },
+    {
+      "name": "Uruguay",
+      "code": "UY",
+      "code3": "URY",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Uzbekistan",
+      "code": "UZ",
+      "code3": "UZB",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Vanuatu",
+      "code": "VU",
+      "code3": "VUT",
+      "continents": [
+        "Oceania"
+      ],
+      "primary": "Oceania"
+    },
+    {
+      "name": "Venezuela",
+      "code": "VE",
+      "code3": "VEN",
+      "continents": [
+        "South America"
+      ],
+      "primary": "South America"
+    },
+    {
+      "name": "Vietnam",
+      "code": "VN",
+      "code3": "VNM",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Yemen",
+      "code": "YE",
+      "code3": "YEM",
+      "continents": [
+        "Asia"
+      ],
+      "primary": "Asia"
+    },
+    {
+      "name": "Zambia",
+      "code": "ZM",
+      "code3": "ZMB",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    },
+    {
+      "name": "Zimbabwe",
+      "code": "ZW",
+      "code3": "ZWE",
+      "continents": [
+        "Africa"
+      ],
+      "primary": "Africa"
+    }
+  ]
+}
