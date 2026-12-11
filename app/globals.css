@@ -1,15 +1,15 @@
 :root {
-  --bg: #080b14;
-  --bg-glow-a: #1d2a5e;
-  --bg-glow-b: #3a1d5e;
-  --card: rgba(255, 255, 255, 0.045);
-  --card-line: rgba(255, 255, 255, 0.09);
-  --text: #f2f4f8;
-  --muted: #8b93a7;
-  --accent: #6d8bff;
-  --good: #34d9a0;
-  --bad: #ff6b81;
-  --radius: 20px;
+  --bg: #fff7f2;
+  --bg-glow-a: #ffd9e6;
+  --bg-glow-b: #d6e4ff;
+  --card: rgba(255, 255, 255, 0.78);
+  --card-line: rgba(118, 96, 140, 0.14);
+  --text: #3d3350;
+  --muted: #8d82a0;
+  --accent: #7c6cf0;
+  --good: #2bb589;
+  --bad: #f2688a;
+  --radius: 24px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -39,9 +39,9 @@ body::before {
   inset: -20%;
   z-index: -1;
   background:
-    radial-gradient(42% 42% at 18% 12%, var(--bg-glow-a) 0%, transparent 70%),
-    radial-gradient(40% 40% at 86% 82%, var(--bg-glow-b) 0%, transparent 70%);
-  opacity: 0.55;
+    radial-gradient(44% 44% at 16% 10%, var(--bg-glow-a) 0%, transparent 70%),
+    radial-gradient(42% 42% at 88% 84%, var(--bg-glow-b) 0%, transparent 70%);
+  opacity: 0.85;
   filter: blur(10px);
 }
 
@@ -70,7 +70,7 @@ button:focus-visible {
 
 .board {
   width: 100%;
-  max-width: 620px;
+  max-width: 660px;
 }
 
 /* ---------- header ---------- */
@@ -106,10 +106,11 @@ button:focus-visible {
   min-width: 68px;
   padding: 7px 12px;
   border: 1px solid var(--card-line);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--card);
   text-align: center;
   line-height: 1.15;
+  box-shadow: 0 4px 12px -8px rgba(90, 70, 120, 0.4);
 }
 
 .stat b {
@@ -129,7 +130,7 @@ button:focus-visible {
 }
 
 .stat.hot b {
-  color: #ffb259;
+  color: #f08a3c;
 }
 
 /* ---------- progress ---------- */
@@ -141,10 +142,10 @@ button:focus-visible {
 }
 
 .pip {
-  height: 4px;
+  height: 5px;
   flex: 1;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(118, 96, 140, 0.16);
   transition: background 0.35s var(--ease);
 }
 
@@ -171,26 +172,26 @@ button:focus-visible {
   padding: 34px 28px 28px;
   text-align: center;
   overflow: hidden;
-  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 24px 50px -28px rgba(110, 85, 140, 0.45);
   transition: border-color 0.3s var(--ease);
 }
 
 .card.good {
-  border-color: rgba(52, 217, 160, 0.45);
+  border-color: rgba(43, 181, 137, 0.5);
 }
 
 .card.bad {
-  border-color: rgba(255, 107, 129, 0.45);
+  border-color: rgba(242, 104, 138, 0.5);
 }
 
 .flag {
   width: 108px;
   height: 72px;
   margin: 0 auto 20px;
-  border-radius: 9px;
+  border-radius: 12px;
   object-fit: cover;
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.75);
+  background: rgba(118, 96, 140, 0.08);
+  box-shadow: 0 10px 22px -10px rgba(110, 85, 140, 0.55);
   animation: rise 0.45s var(--ease) both;
 }
 
@@ -216,20 +217,22 @@ button:focus-visible {
 
 .answers {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin-top: 26px;
 }
 
 .answer {
   position: relative;
-  padding: 15px 14px;
+  padding: 16px 10px;
   border: 1px solid var(--card-line);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.035);
-  font-size: 15px;
-  font-weight: 550;
+  border-radius: 18px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
   letter-spacing: -0.01em;
+  text-wrap: balance;
+  box-shadow: 0 4px 12px -8px rgba(90, 70, 120, 0.45);
   transition:
     transform 0.18s var(--ease),
     background 0.2s var(--ease),
@@ -253,12 +256,12 @@ button:focus-visible {
 
 @media (hover: hover) {
   .answer:not(:disabled):hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--tint) 65%, transparent);
   }
 
   .answer:not(:disabled):hover::before {
-    opacity: 0.22;
+    opacity: 0.2;
   }
 }
 
@@ -271,19 +274,19 @@ button:focus-visible {
 }
 
 .answer.dim {
-  opacity: 0.32;
+  opacity: 0.36;
 }
 
 .answer.right {
   border-color: var(--good);
-  color: #06281e;
-  background: var(--good);
+  color: #0d4a38;
+  background: #a9ecd5;
   font-weight: 700;
 }
 
 .answer.wrong {
   border-color: var(--bad);
-  background: rgba(255, 107, 129, 0.16);
+  background: #ffdce5;
   animation: shake 0.3s var(--ease);
 }
 
@@ -342,7 +345,7 @@ button:focus-visible {
   letter-spacing: -0.045em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(170deg, #fff, #8fa6ff);
+  background: linear-gradient(170deg, #9b7cf5, #f5789e);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -364,9 +367,9 @@ button:focus-visible {
   margin-bottom: 22px;
   padding: 5px 11px;
   border-radius: 99px;
-  border: 1px solid rgba(255, 178, 89, 0.35);
-  background: rgba(255, 178, 89, 0.1);
-  color: #ffb259;
+  border: 1px solid rgba(240, 138, 60, 0.35);
+  background: rgba(255, 201, 140, 0.3);
+  color: #cf6f1f;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -403,12 +406,12 @@ button:focus-visible {
 }
 
 .recap .mark.good {
-  background: rgba(52, 217, 160, 0.17);
+  background: rgba(43, 181, 137, 0.18);
   color: var(--good);
 }
 
 .recap .mark.bad {
-  background: rgba(255, 107, 129, 0.17);
+  background: rgba(242, 104, 138, 0.18);
   color: var(--bad);
 }
 
@@ -431,19 +434,19 @@ button:focus-visible {
 .play {
   width: 100%;
   padding: 15px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #7d97ff, #5a76f0);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #9b8cf7, #7c6cf0);
   color: #fff;
   font-size: 15px;
   font-weight: 650;
   letter-spacing: -0.01em;
-  box-shadow: 0 14px 30px -14px rgba(109, 139, 255, 0.85);
+  box-shadow: 0 14px 28px -14px rgba(124, 108, 240, 0.75);
   transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
 }
 
 .play:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 36px -14px rgba(109, 139, 255, 0.95);
+  box-shadow: 0 18px 34px -14px rgba(124, 108, 240, 0.85);
 }
 
 .play:active {
@@ -488,11 +491,17 @@ button:focus-visible {
 
 @media (max-width: 420px) {
   .answers {
-    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .answer {
+    padding: 13px 6px;
+    border-radius: 14px;
+    font-size: 12.5px;
   }
 
   .card {
-    padding: 26px 18px 22px;
+    padding: 26px 16px 22px;
   }
 }
 

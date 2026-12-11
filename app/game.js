@@ -12,12 +12,12 @@ import {
 
 /** Per-continent accent, used for hover tint and nothing else. */
 const TINT = {
-  Africa: "#f2a65a",
-  Asia: "#ef6f8c",
-  Europe: "#6d8bff",
-  "North America": "#4ec9b0",
-  Oceania: "#58b6f0",
-  "South America": "#b07cf0",
+  Africa: "#ffb570",
+  Asia: "#ff8fa8",
+  Europe: "#8fa3ff",
+  "North America": "#6fd9c2",
+  Oceania: "#76c8f5",
+  "South America": "#c396f5",
 };
 
 const BEST_KEY = "which-continent.best";
