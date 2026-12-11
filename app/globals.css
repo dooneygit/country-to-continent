@@ -135,30 +135,26 @@ button:focus-visible {
 
 /* ---------- progress ---------- */
 
-.pips {
+.bar {
   display: flex;
-  gap: 5px;
-  margin-bottom: 14px;
-}
-
-.pip {
+  overflow: hidden;
   height: 5px;
-  flex: 1;
+  margin-bottom: 14px;
   border-radius: 99px;
   background: rgba(118, 96, 140, 0.16);
-  transition: background 0.35s var(--ease);
 }
 
-.pip.hit {
+.bar-hit,
+.bar-miss {
+  transition: width 0.35s var(--ease);
+}
+
+.bar-hit {
   background: var(--good);
 }
 
-.pip.miss {
+.bar-miss {
   background: var(--bad);
-}
-
-.pip.now {
-  background: var(--accent);
 }
 
 /* ---------- card ---------- */
@@ -512,4 +508,13 @@ button:focus-visible {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.card.waiting {
+  cursor: pointer;
+}
+
+.verdict .go {
+  color: var(--muted);
+  opacity: 0.7;
 }

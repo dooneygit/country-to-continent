@@ -22,7 +22,8 @@ const TINT = {
 
 const BEST_KEY = "which-continent.best";
 
-/** How long the verdict stays up before the next country slides in. */
+/** How long a correct verdict stays up before the next country slides in.
+ *  A miss waits for a click instead. */
 const PAUSE_PLAIN = 1150;
 const PAUSE_TEACHING = 2600;
 
@@ -104,8 +105,9 @@ export default function Game() {
       }
 
       setLog((l) => [...l, { country, guess, right }]);
-      const teaching = !right || Boolean(country.note);
-      timer.current = setTimeout(next, teaching ? PAUSE_TEACHING : PAUSE_PLAIN);
+      if (right) {
+        timer.current = setTimeout(next, country.note ? PAUSE_TEACHING : PAUSE_PLAIN);
+      }
     },
     [country, next, picked, streak],
   );
@@ -148,12 +150,15 @@ export default function Game() {
         </div>
       </header>
 
-      <div className="pips" aria-hidden="true">
-        {Array.from({ length: ROUNDS }, (_, i) => {
-          const done = log[i];
-          const state = done ? (done.right ? "hit" : "miss") : i === round ? "now" : "";
-          return <div key={i} className={`pip ${state}`} />;
-        })}
+      <div className="bar" aria-hidden="true">
+        <div
+          className="bar-hit"
+          style={{ width: `${(log.filter((e) => e.right).length / ROUNDS) * 100}%` }}
+        />
+        <div
+          className="bar-miss"
+          style={{ width: `${(log.filter((e) => !e.right).length / ROUNDS) * 100}%` }}
+        />
       </div>
 
       {over ? (
@@ -166,7 +171,12 @@ export default function Game() {
           onPlay={start}
         />
       ) : (
-        <div className={`card${picked ? (right ? " good" : " bad") : ""}`}>
+        <div
+          className={`card${picked ? (right ? " good" : " bad") : ""}${
+            picked && !right ? " waiting" : ""
+          }`}
+          onClick={picked && !right ? next : undefined}
+        >
           <img
             key={country.code}
             className="flag"
@@ -210,6 +220,7 @@ export default function Game() {
                     : `${country.name} is in ${country.primary}`}
                 </strong>
                 {country.note && <p>{country.note}</p>}
+                {!right && <p className="go">Click anywhere to continue</p>}
               </>
             ) : (
               <span>Click an answer, or press 1–6</span>
@@ -230,18 +241,20 @@ function answerState(continent, country, picked) {
   return "dim";
 }
 
+/** Thresholds are fractions of the run, so they hold for any run length. */
 const GRADES = [
-  [10, "Flawless. Go teach geography."],
-  [9, "Cartographer energy."],
-  [7, "Solid map sense."],
-  [5, "Halfway round the world."],
-  [3, "Some continents got away."],
+  [1, "Flawless. Go teach geography."],
+  [0.9, "Cartographer energy."],
+  [0.7, "Solid map sense."],
+  [0.5, "Halfway round the world."],
+  [0.3, "Some continents got away."],
   [0, "Everyone starts somewhere."],
 ];
 
 function Summary({ score, log, peak, best, newBest, onPlay }) {
   const hits = log.filter((e) => e.right).length;
-  const grade = GRADES.find(([n]) => hits >= n)[1];
+  const misses = log.filter((e) => !e.right);
+  const grade = GRADES.find(([n]) => hits >= n * ROUNDS)[1];
 
   return (
     <div className="card final">
@@ -259,25 +272,22 @@ function Summary({ score, log, peak, best, newBest, onPlay }) {
         </div>
       )}
 
-      <ul className="recap">
-        {log.map((e, i) => (
-          <li key={i} className={e.right ? "" : "missed"}>
-            <span className={`mark ${e.right ? "good" : "bad"}`}>
-              {e.right ? "✓" : "✕"}
-            </span>
-            <span className="who">{e.country.name}</span>
-            <span className="ans">
-              {e.right ? (
-                e.guess
-              ) : (
-                <>
+      {misses.length > 0 && (
+        <>
+          <p className="kicker">The ones that got away</p>
+          <ul className="recap">
+            {misses.map((e, i) => (
+              <li key={i} className="missed">
+                <span className="mark bad">✕</span>
+                <span className="who">{e.country.name}</span>
+                <span className="ans">
                   {e.guess} → <b>{e.country.primary}</b>
-                </>
-              )}
-            </span>
-          </li>
-        ))}
-      </ul>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       <button className="play" onClick={onPlay} autoFocus>
         Play again
