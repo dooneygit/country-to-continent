@@ -8,11 +8,8 @@ import {
   flagUrl,
   isCorrect,
   newRun,
-  pointsFor,
 } from "@/lib/game";
 import WorldMap from "./world-map";
-
-const BEST_KEY = "which-continent.best";
 
 /** How long a correct verdict stays up before the next country slides in.
  *  A miss waits for a click, but not before PAUSE_PLAIN has passed. */
@@ -23,12 +20,9 @@ export default function Game() {
   const [run, setRun] = useState(null); // null until mounted: the draw is random
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState(null);
-  const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
   const [peak, setPeak] = useState(0);
   const [log, setLog] = useState([]);
-  const [best, setBest] = useState(null);
-  const [newBest, setNewBest] = useState(false);
   const [ready, setReady] = useState(false); // a miss accepts the click
   const [mapOn, setMapOn] = useState(false);
   const timer = useRef(null);
@@ -39,42 +33,21 @@ export default function Game() {
     setRound(0);
     setPicked(null);
     setReady(false);
-    setScore(0);
     setStreak(0);
     setPeak(0);
     setLog([]);
-    setNewBest(false);
   }, []);
 
   // The first run is drawn after mount so the server and client agree on the
   // initial HTML.
   useEffect(() => {
     start();
-    const stored = Number(window.localStorage.getItem(BEST_KEY));
-    if (Number.isFinite(stored) && stored > 0) setBest(stored);
   }, [start]);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const over = round >= ROUNDS;
   const country = !over && run ? run[round] : null;
-
-  // Record a finished run's score once, when it ends.
-  const banked = useRef(false);
-  useEffect(() => {
-    if (!over) {
-      banked.current = false;
-      return;
-    }
-    if (banked.current) return;
-    banked.current = true;
-    const prev = Number(window.localStorage.getItem(BEST_KEY)) || 0;
-    if (score > prev) {
-      window.localStorage.setItem(BEST_KEY, String(score));
-      setBest(score);
-      setNewBest(prev > 0);
-    }
-  }, [over, score]);
 
   const next = useCallback(() => {
     clearTimeout(timer.current);
@@ -91,7 +64,6 @@ export default function Game() {
       setReady(right); // a correct verdict can be skipped at once
 
       if (right) {
-        setScore((s) => s + pointsFor(streak));
         setStreak((s) => {
           const n = s + 1;
           setPeak((p) => Math.max(p, n));
@@ -106,7 +78,7 @@ export default function Game() {
         ? setTimeout(next, country.note ? PAUSE_TEACHING : PAUSE_PLAIN)
         : setTimeout(() => setReady(true), PAUSE_PLAIN);
     },
-    [country, next, picked, streak],
+    [country, next, picked],
   );
 
   // 1-6 answer, Enter or Space moves on without waiting out the pause.
@@ -128,6 +100,8 @@ export default function Game() {
   if (!run) return <div className="board" aria-busy="true" />;
 
   const right = picked ? isCorrect(country, picked) : null;
+  const hits = log.filter((e) => e.right).length;
+  const misses = log.length - hits;
 
   return (
     <div className={`stage${mapOn ? " split" : ""}`}>
@@ -146,9 +120,13 @@ export default function Game() {
             >
               Map
             </button>
-            <div className="stat">
-              <b>{score}</b>
-              <small>score</small>
+            <div className="stat good">
+              <b>{hits}</b>
+              <small>correct</small>
+            </div>
+            <div className="stat bad">
+              <b>{misses}</b>
+              <small>incorrect</small>
             </div>
             <div className={`stat${streak >= 3 ? " hot" : ""}`}>
               <b>{streak >= 3 ? `${streak}🔥` : streak}</b>
@@ -161,26 +139,19 @@ export default function Game() {
           <div
             className="bar-hit"
             style={{
-              width: `${(log.filter((e) => e.right).length / ROUNDS) * 100}%`,
+              width: `${(hits / ROUNDS) * 100}%`,
             }}
           />
           <div
             className="bar-miss"
             style={{
-              width: `${(log.filter((e) => !e.right).length / ROUNDS) * 100}%`,
+              width: `${(misses / ROUNDS) * 100}%`,
             }}
           />
         </div>
 
         {over ? (
-          <Summary
-            score={score}
-            log={log}
-            peak={peak}
-            best={best}
-            newBest={newBest}
-            onPlay={start}
-          />
+          <Summary log={log} peak={peak} onPlay={start} />
         ) : (
           <div
             className={`card${picked ? (right ? " good" : " bad") : ""}${
@@ -226,9 +197,7 @@ export default function Game() {
               {picked ? (
                 <>
                   <strong>
-                    {right
-                      ? `Correct · +${pointsFor(Math.max(streak - 1, 0))}`
-                      : `${country.name} is in ${country.primary}`}
+                    {right ? "Correct" : `${country.name} is in ${country.primary}`}
                   </strong>
                   {country.note && <p>{country.note}</p>}
                   {!right && ready && <p className="go">Click anywhere to continue</p>}
@@ -263,7 +232,7 @@ const GRADES = [
   [0, "Everyone starts somewhere."],
 ];
 
-function Summary({ score, log, peak, best, newBest, onPlay }) {
+function Summary({ log, peak, onPlay }) {
   const hits = log.filter((e) => e.right).length;
   const misses = log.filter((e) => !e.right);
   const grade = GRADES.find(([n]) => hits >= n * ROUNDS)[1];
@@ -271,18 +240,13 @@ function Summary({ score, log, peak, best, newBest, onPlay }) {
   return (
     <div className="card final">
       <p className="kicker">Run complete</p>
-      <div className="score">{score}</div>
+      <div className="score">
+        {hits}
+        <span className="of"> / {ROUNDS}</span>
+      </div>
       <p className="verdict-line">
-        <b>
-          {hits}/{ROUNDS}
-        </b>{" "}
-        correct · best streak <b>{peak}</b> · {grade}
+        <b className="bad">{misses.length}</b> incorrect · best streak <b>{peak}</b> · {grade}
       </p>
-      {(newBest || best !== null) && (
-        <div className="best">
-          {newBest ? "★ New personal best" : `Personal best ${best}`}
-        </div>
-      )}
 
       {misses.length > 0 && (
         <>

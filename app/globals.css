@@ -133,6 +133,14 @@ button:focus-visible {
   color: #f08a3c;
 }
 
+.stat.good b {
+  color: var(--good);
+}
+
+.stat.bad b {
+  color: var(--bad);
+}
+
 /* ---------- progress ---------- */
 
 .bar {
@@ -347,6 +355,12 @@ button:focus-visible {
   color: transparent;
 }
 
+.score .of {
+  font-size: 0.45em;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
 .verdict-line {
   margin: 0 0 22px;
   font-size: 14px;
@@ -358,17 +372,8 @@ button:focus-visible {
   font-weight: 600;
 }
 
-.best {
-  display: inline-block;
-  margin-bottom: 22px;
-  padding: 5px 11px;
-  border-radius: 99px;
-  border: 1px solid rgba(240, 138, 60, 0.35);
-  background: rgba(255, 201, 140, 0.3);
-  color: #cf6f1f;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+.verdict-line b.bad {
+  color: var(--bad);
 }
 
 .recap {
